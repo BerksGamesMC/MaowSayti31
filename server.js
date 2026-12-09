@@ -29,6 +29,7 @@ function auth(req, res, next) {
   next();
 }
 app.use(auth);
+app.use(async (q, s, n) => { try { await ready; n(); } catch (e) { console.error(e.message); s.status(500).json({ error: 'DB xətası' }); } });
 const isAdmin = (req) => req.user && req.user.email === ADMIN;
 const mkToken = (email) => jwt.sign({ email }, SECRET, { expiresIn: '30d' });
 
@@ -85,5 +86,10 @@ app.delete('/api/games/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
-init().then(() => app.listen(process.env.PORT || 3000, () => console.log('İşləyir')))
-  .catch((e) => { console.error('Başlama xətası:', e.message); process.exit(1); });
+const ready = init();
+if (process.env.VERCEL) {
+  module.exports = app;
+} else {
+  ready.then(() => app.listen(process.env.PORT || 3000, () => console.log('İşləyir')))
+    .catch((e) => { console.error('Başlama xətası:', e.message); process.exit(1); });
+}
