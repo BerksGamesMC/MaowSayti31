@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>BerksWeb Store</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif}
+body{background:#0b0e14;color:#fff;min-height:100vh;padding-bottom:90px}
+header{background:#131823;padding:14px 16px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #1f293a;gap:8px;flex-wrap:wrap}
+.logo{font-size:20px;font-weight:800;color:#38bdf8}
+button{cursor:pointer;font-weight:700;border:none;border-radius:8px;color:#fff}
+.b{background:#2563eb;padding:8px 14px;font-size:13px}.b.r{background:#ef4444;padding:5px 10px;font-size:12px}.b.g{background:#334155}
+#user{display:none;align-items:center;gap:8px;font-size:13px}
+nav{display:flex;gap:8px;padding:14px 16px;overflow-x:auto}
+.cat{background:#161d2b;color:#9ca3af;border:1px solid #263147;padding:10px 16px;font-size:14px;white-space:nowrap}
+.cat.on{background:#2563eb;color:#fff}
+main{padding:0 16px;max-width:1100px;margin:0 auto}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.card{min-height:240px;border-radius:14px;border:1px solid #2d3748;background:#161d2b center/cover;overflow:hidden;display:flex}
+.ov{width:100%;padding:16px;background:linear-gradient(to top,rgba(9,13,22,.97) 40%,rgba(9,13,22,.45));display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.t{font-size:19px;font-weight:800}.d{font-size:13px;color:#cbd5e1}
+.cd{display:flex;gap:6px;justify-content:center}
+.cd div{border:1px solid #3b82f6;background:#1e293b;border-radius:7px;padding:4px 8px;min-width:44px;text-align:center;font-size:10px;color:#cbd5e1}
+.cd b{display:block;font-size:15px;color:#38bdf8}
+.lk{display:block;text-align:center;background:#2563eb;color:#fff;padding:9px;border-radius:9px;font-size:14px;font-weight:700;text-decoration:none}
+.lk.lock{background:#475569}
+.empty{grid-column:1/-1;text-align:center;padding:30px;border:1px dashed #2d3748;border-radius:14px;color:#94a3b8}
+#plus{display:none;position:fixed;right:20px;bottom:calc(20px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:#10b981;font-size:32px;line-height:1;box-shadow:0 4px 14px rgba(0,0,0,.5);z-index:5}
+.bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:9;justify-content:center;align-items:flex-start;padding:16px;overflow-y:auto}
+.m{background:#161e2e;border:1px solid #334155;border-radius:14px;padding:22px;max-width:400px;width:100%;margin:auto}
+.m h3{margin-bottom:12px;text-align:center}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:8px;background:#0f172a;color:#94a3b8;border:1px solid #334155}.tabs .on{background:#2563eb;color:#fff}
+input,select,textarea{width:100%;padding:10px;margin-bottom:10px;border-radius:8px;border:1px solid #334155;background:#0f172a;color:#fff;font-size:14px}
+label{font-size:12px;color:#94a3b8;display:block;margin-bottom:3px}
+.err{color:#f87171;font-size:12px;min-height:16px;margin-bottom:6px}
+.ok{width:100%;padding:10px;background:#10b981;font-size:14px;margin-bottom:8px}
+#pv{max-width:100%;max-height:110px;border-radius:8px;margin-bottom:8px;display:none}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">🎮 BerksWeb Store</div>
+  <div><button class="b" id="loginBtn" onclick="openAuth('login')">Giriş / Qeydiyyat</button>
+  <div id="user"><span id="uname"></span><button class="b r" onclick="logout()">Çıxış</button></div></div>
+</header>
+<nav id="nav"></nav>
+<main><div id="grid"></div></main>
+<button id="plus" onclick="openAdd()" aria-label="Oyun əlavə et">+</button>
+
+<div class="bg" id="auth" onclick="if(event.target===this)this.style.display='none'">
+  <div class="m"><h3>Hesab</h3>
+    <div class="tabs"><button id="tL" class="on" onclick="setMode('login')">Giriş</button><button id="tS" onclick="setMode('signup')">Qeydiyyat</button></div>
+    <input type="email" id="em" placeholder="E-poçt" autocomplete="email">
+    <input type="password" id="pw" placeholder="Şifrə (ən azı 6 simvol)" autocomplete="current-password">
+    <div class="err" id="aerr"></div>
+    <button class="ok" id="go" onclick="submitAuth()">Giriş et</button>
+    <button class="b g" style="width:100%" onclick="document.getElementById('auth').style.display='none'">Bağla</button>
+  </div>
+</div>
+
+<div class="bg" id="add" onclick="if(event.target===this)this.style.display='none'">
+  <div class="m"><h3>Yeni oyun əlavə et</h3>
+    <label>Kateqoriya</label><select id="fc"></select>
+    <label>Oyunun adı</label><input id="ft" maxlength="120">
+    <label>Açıqlama</label><textarea id="fd" rows="3" maxlength="500"></textarea>
+    <label>Şəkil</label><input type="file" id="ff" accept="image/*" onchange="pick(this)">
+    <img id="pv" alt="">
+    <label>Link (https://...)</label><input id="fu" placeholder="https://">
+    <label>Açılış vaxtı (boş = dərhal açıq)</label><input type="datetime-local" id="fa">
+    <div class="err" id="ferr"></div>
+    <button class="ok" onclick="saveGame()">Yadda saxla</button>
+    <button class="b g" style="width:100%" onclick="document.getElementById('add').style.display='none'">Bağla</button>
+  </div>
+</div>
+
+<script>
+var cats={ps5:'PS5',ps4:'PS4',ps3:'PS3',android:'🤖 Android',ios:'🍎 iOS'};
+var tok=localStorage.getItem('t')||'', me={email:null,admin:false}, cat='ps5', games=[], mode='login', img='', timers=[];
+
+async function api(p,o){
+  o=o||{};o.headers={'Content-Type':'application/json'};
+  if(tok)o.headers.Authorization='Bearer '+tok;
+  if(o.body&&typeof o.body!=='string')o.body=JSON.stringify(o.body);
+  var r=await fetch('/api/'+p,o), j=await r.json().catch(function(){return{}});
+  if(!r.ok)throw new Error(j.error||'Xəta baş verdi');
+  return j;
+}
+function $(i){return document.getElementById(i)}
+
+function drawNav(){
+  var n=$('nav');n.innerHTML='';
+  Object.keys(cats).forEach(function(k){
+    var b=document.createElement('button');b.className='cat'+(k===cat?' on':'');b.textContent=cats[k];
+    b.onclick=function(){cat=k;drawNav();drawGrid()};n.appendChild(b);
+  });
+}
+function drawUser(){
+  $('loginBtn').style.display=me.email?'none':'inline-block';
+  $('user').style.display=me.email?'flex':'none';
+  $('uname').textContent=me.email||'';
+  $('plus').style.display=me.admin?'block':'none';
+}
+function drawGrid(){
+  timers.forEach(clearInterval);timers=[];
+  var g=$('grid');g.innerHTML='';
+  var list=games.filter(function(x){return x.cat===cat});
+  if(!list.length){g.innerHTML='<div class="empty">Bu kateqoriyada hələ oyun yoxdur.</div>';return}
+  list.forEach(function(x){
+    var c=document.createElement('div');c.className='card';
+    if(x.img)c.style.backgroundImage='url("'+x.img+'")';
+    var ov=document.createElement('div');ov.className='ov';
+    var t=document.createElement('div');t.className='t';t.textContent=x.title;
+    var d=document.createElement('div');d.className='d';d.textContent=x.descr||'';
+    ov.appendChild(t);ov.appendChild(d);
+    var end=x.unlock_at?new Date(x.unlock_at).getTime():0, cd=null;
+    if(end>Date.now()){cd=document.createElement('div');cd.className='cd';ov.appendChild(cd)}
+    var a=document.createElement('a');a.className='lk';a.target='_blank';a.rel='noopener';
+    function setLink(){
+      if(x.url){a.className='lk';a.textContent='Aç';a.href=x.url}
+      else if(!me.email){a.className='lk lock';a.textContent='🔒 Giriş et';a.removeAttribute('href');a.onclick=function(){openAuth('login')}}
+      else{a.className='lk lock';a.textContent='⏳ Tezliklə';a.removeAttribute('href');a.onclick=null}
+    }
+    setLink();ov.appendChild(a);
+    if(me.admin){var del=document.createElement('button');del.className='b r';del.textContent='Sil';
+      del.onclick=async function(){if(!confirm('Silinsin?'))return;await api('games/'+x.id,{method:'DELETE'});load()};ov.appendChild(del)}
+    c.appendChild(ov);g.appendChild(c);
+    if(cd){
+      var tick=function(){
+        var s=Math.floor((end-Date.now())/1000);
+        if(s<=0){load();return true}
+        var h='';[['gün',86400],['saat',3600],['dəq',60],['san',1]].forEach(function(q){
+          var v=Math.floor(s/q[1]);s-=v*q[1];h+='<div><b>'+(v<10?'0'+v:v)+'</b>'+q[0]+'</div>'});
+        cd.innerHTML=h;return false;
+      };
+      tick();var id=setInterval(function(){if(tick())clearInterval(id)},1000);timers.push(id);
+    }
+  });
+}
+async function load(){
+  try{games=await api('games');}catch(e){games=[]}
+  drawGrid();
+}
+
+function openAuth(m){setMode(m);$('aerr').textContent='';$('auth').style.display='flex'}
+function setMode(m){mode=m;$('tL').className=m==='login'?'on':'';$('tS').className=m==='signup'?'on':'';$('go').textContent=m==='login'?'Giriş et':'Qeydiyyatdan keç'}
+async function submitAuth(){
+  try{
+    var r=await api(mode,{method:'POST',body:{email:$('em').value,password:$('pw').value}});
+    tok=r.token;localStorage.setItem('t',tok);me={email:r.email,admin:r.admin};
+    $('auth').style.display='none';drawUser();load();
+  }catch(e){$('aerr').textContent=e.message}
+}
+function logout(){tok='';localStorage.removeItem('t');me={email:null,admin:false};drawUser();load()}
+
+function openAdd(){
+  var s=$('fc');s.innerHTML='';
+  Object.keys(cats).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=cats[k];if(k===cat)o.selected=true;s.appendChild(o)});
+  ['ft','fd','fu','fa','ff'].forEach(function(i){$(i).value=''});
+  img='';$('pv').style.display='none';$('ferr').textContent='';$('add').style.display='flex';
+}
+function pick(inp){
+  var f=inp.files[0];if(!f)return;
+  var im=new Image(),u=URL.createObjectURL(f);
+  im.onload=function(){
+    var w=Math.min(700,im.width),h=Math.round(im.height*w/im.width),cv=document.createElement('canvas');
+    cv.width=w;cv.height=h;cv.getContext('2d').drawImage(im,0,0,w,h);
+    img=cv.toDataURL('image/jpeg',0.8);$('pv').src=img;$('pv').style.display='block';URL.revokeObjectURL(u);
+  };
+  im.src=u;
+}
+async function saveGame(){
+  try{
+    var a=$('fa').value;
+    await api('games',{method:'POST',body:{cat:$('fc').value,title:$('ft').value.trim(),descr:$('fd').value.trim(),
+      img:img,url:$('fu').value.trim(),unlock_at:a?new Date(a).toISOString():null}});
+    $('add').style.display='none';cat=$('fc').value;drawNav();load();
+  }catch(e){$('ferr').textContent=e.message}
+}
+
+(async function(){
+  drawNav();
+  if(tok){try{me=await api('me')}catch(e){tok='';localStorage.removeItem('t')}}
+  drawUser();load();
+})();
+</script>
+</body>
+</html>
