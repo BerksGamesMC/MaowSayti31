@@ -1,11 +1,14 @@
 const express = require('express');
+const path = require('path');
 const { Pool } = require('pg');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 const app = express();
 app.use(express.json({ limit: '2mb' }));
-app.use(express.static('public'));
+const PUB = path.join(__dirname, 'public');
+app.use(express.static(PUB));
+app.get('/', (req, res) => res.sendFile(path.join(PUB, 'index.html')));
 
 const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
 const SECRET = process.env.JWT_SECRET || 'deyishdir-bunu';
