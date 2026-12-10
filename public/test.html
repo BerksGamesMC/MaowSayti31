@@ -2,23 +2,23 @@
 <html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diaqnostika</title></head>
 <body style="font-family:sans-serif;background:#111;color:#eee;padding:16px">
 <h3>Diaqnostika</h3>
-<pre id="o" style="white-space:pre-wrap;font-size:14px;line-height:1.6">JS işləmir (bu yazı qalırsa, brauzer skriptləri bloklayır)</pre>
+<pre id="o" style="white-space:pre-wrap;font-size:14px;line-height:1.6">JS işləmir</pre>
 <script>
 var o=document.getElementById('o'),L=[];
 function p(x){L.push(x);o.textContent=L.join('\n')}
-p('1. JS işləyir: OK');
-try{localStorage.setItem('x','1');p('2. localStorage: OK')}catch(e){p('2. localStorage XƏTA: '+e.message)}
-fetch('/api/games').then(function(r){p('3. /api/games status: '+r.status)}).catch(function(e){p('3. fetch xəta: '+e.message)});
-fetch('/?nocache='+Date.now()).then(function(r){return r.text()}).then(function(t){
-  var parts=t.split('<'+'script>');
-  p('4. Səhifədə skript sayı: '+(parts.length-1)+', v10 var: '+(t.indexOf('v10')>-1));
-  var code=parts[parts.length-1].split('<'+'/script>')[0];
-  p('5. Əsas skript uzunluğu: '+code.length);
-  try{new Function(code);p('6. Skript sintaksisi: OK')}catch(e){p('6. Skript sintaksis XƏTASI: '+e.message)}
-  var x=5381;for(var i=0;i<code.length;i++){x=((x*33)^code.charCodeAt(i))>>>0}
-  p('7. Gözlənilən uzunluq: 9670, sənin saytında: '+code.length)
-  p('8. Yoxlama: '+(code.length===9670&&x===966685261?'UYĞUNDUR, fayl tamdır':'UYĞUN DEYİL, fayl kəsilib və ya dəyişib'));
-  p('9. Bütün səhifənin uzunluğu: '+t.length+' (gözlənilən 24653)');
-}).catch(function(e){p('4. Səhifə yüklənmədi: '+e.message)});
+function hs(s){var x=5381;for(var i=0;i<s.length;i++){x=((x*33)^s.charCodeAt(i))>>>0}return x}
+var EXP={"index.html": [4623, 3323114466], "style.css": [10399, 3032971912], "app.js": [9669, 94467495]};
+p('JS işləyir: OK');
+Object.keys(EXP).forEach(function(f){
+  fetch('/'+f+'?n='+Date.now()).then(function(r){
+    if(!r.ok){p(f+': tapılmadı (status '+r.status+')');return}
+    return r.text().then(function(t){
+      var ok=(t.length===EXP[f][0]&&hs(t)===EXP[f][1]);
+      p(f+': '+t.length+' simvol (gözlənilən '+EXP[f][0]+') - '+(ok?'UYĞUNDUR':'UYĞUN DEYİL'));
+      if(f==='app.js'){try{new Function(t);p('app.js sintaksisi: OK')}catch(e){p('app.js sintaksis XƏTASI: '+e.message)}}
+    });
+  }).catch(function(e){p(f+': xəta '+e.message)});
+});
+fetch('/api/games').then(function(r){p('/api/games status: '+r.status)}).catch(function(e){p('api xəta: '+e.message)});
 </script>
 </body></html>
