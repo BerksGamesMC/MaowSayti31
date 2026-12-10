@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="az"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Diaqnostika</title></head>
+<body style="font-family:sans-serif;background:#111;color:#eee;padding:16px">
+<h3>Diaqnostika</h3>
+<pre id="o" style="white-space:pre-wrap;font-size:14px;line-height:1.6">JS işləmir (bu yazı qalırsa, brauzer skriptləri bloklayır)</pre>
+<script>
+var o=document.getElementById('o'),L=[];
+function p(x){L.push(x);o.textContent=L.join('\n')}
+p('1. JS işləyir: OK');
+try{localStorage.setItem('x','1');p('2. localStorage: OK')}catch(e){p('2. localStorage XƏTA: '+e.message)}
+fetch('/api/games').then(function(r){p('3. /api/games status: '+r.status)}).catch(function(e){p('3. fetch xəta: '+e.message)});
+fetch('/?nocache='+Date.now()).then(function(r){return r.text()}).then(function(t){
+  var parts=t.split('<'+'script>');
+  p('4. Səhifədə skript sayı: '+(parts.length-1)+', v10 var: '+(t.indexOf('v10')>-1));
+  var code=parts[parts.length-1].split('<'+'/script>')[0];
+  p('5. Əsas skript uzunluğu: '+code.length);
+  try{new Function(code);p('6. Skript sintaksisi: OK')}catch(e){p('6. Skript sintaksis XƏTASI: '+e.message)}
+}).catch(function(e){p('4. Səhifə yüklənmədi: '+e.message)});
+</script>
+</body></html>
