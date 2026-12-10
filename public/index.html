@@ -117,7 +117,7 @@ header{position:sticky}
 window.onerror=function(m,src,l,c){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#b91c1c;color:#fff;padding:10px;font-size:12px;z-index:9999;word-break:break-word';d.textContent='JS xətası: '+m+' (sətir '+l+')';(document.body||document.documentElement).appendChild(d)};
 </script>
 <header>
-  <div class="logo"><span class="lg"><i class="fa-solid fa-gamepad"></i></span><b>BerksWeb Store</b></div>
+  <div class="logo"><span class="lg"><i class="fa-solid fa-gamepad"></i></span><b>BerksWeb Store</b><small style="font-size:10px;color:var(--mut);margin-left:4px">v10</small></div>
   <div>
     <button class="nb" id="loginBtn" onclick="openAuth('login')">Giriş / Qeydiyyat</button>
     <div id="user"><span id="uname"></span><button class="nb red" onclick="logout()">Çıxış</button></div>
@@ -132,7 +132,7 @@ window.onerror=function(m,src,l,c){var d=document.createElement('div');d.style.c
     <button class="x" id="qx" onclick="clearSearch()" aria-label="Təmizlə"><i class="fa-solid fa-xmark"></i></button>
   </div>
 </div>
-<nav id="nav"></nav>
+<nav id="nav"><span style="color:var(--mut);font-size:14px;padding:8px 2px">Yüklənir… (bu yazı qalırsa, səhifənin skripti işləmir)</span></nav>
 <main><h2 id="title"></h2><div id="grid"></div></main>
 <button id="plus" onclick="openChoose()" aria-label="Oyun əlavə et">+</button>
 
@@ -271,8 +271,4 @@ async function submitAuth(){
     $('auth').style.display='none';drawUser();load();
   }catch(e){$('aerr').textContent=e.message}
 }
-function logout(){tok='';localStorage.removeItem('t');me={email:null,admin:false};drawUser();load()}
-
-function openAdd(){
-  var s=$('fc');s.innerHTML='';
-  Object.keys(cats).forEach(function(k){var o=document.createElement('option');o
+function logout(){tok='';localStorage
