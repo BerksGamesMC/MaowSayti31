@@ -5,13 +5,32 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 
 const app = express();
+// async xətaları serveri çökdürməsin
+['get', 'post', 'delete'].forEach((m) => {
+  const orig = app[m].bind(app);
+  app[m] = (p, ...h) => orig(p, ...h.map((f) => (req, res, next) =>
+    Promise.resolve(f(req, res, next)).catch((e) => {
+      console.error(p, e.message);
+      if (!res.headersSent) res.status(500).json({ error: 'Server xətası, yenidən cəhd edin.' });
+    })));
+});
+process.on('unhandledRejection', (e) => console.error('unhandledRejection:', e && e.message));
 app.use(express.json({ limit: '2mb' }));
 const PUB = path.join(__dirname, 'public');
 app.use(express.static(PUB));
 app.get('/', (req, res) => res.sendFile(path.join(PUB, 'index.html')));
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 3, connectionTimeoutMillis: 15000 });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 3, connectionTimeoutMillis: 15000, idleTimeoutMillis: 10000 });
 pool.on('error', (e) => console.error('pool xətası:', e.message));
+// qoşulma yarımçıq kəsilərsə bir dəfə təkrar yoxla
+const rawQuery = pool.query.bind(pool);
+pool.query = async (...a) => {
+  try { return await rawQuery(...a); }
+  catch (e) {
+    if (/terminated|ECONNRESET|timeout|closed/i.test(e.message)) return await rawQuery(...a);
+    throw e;
+  }
+};
 const SECRET = process.env.JWT_SECRET || 'deyishdir-bunu';
 const ADMIN = (process.env.ADMIN_EMAIL || '').toLowerCase();
 const CATS = ['ps5', 'ps4', 'ps3', 'android', 'ios'];
