@@ -10,7 +10,8 @@ const PUB = path.join(__dirname, 'public');
 app.use(express.static(PUB));
 app.get('/', (req, res) => res.sendFile(path.join(PUB, 'index.html')));
 
-const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false } });
+const pool = new Pool({ connectionString: process.env.DATABASE_URL, ssl: { rejectUnauthorized: false }, max: 3, connectionTimeoutMillis: 15000 });
+pool.on('error', (e) => console.error('pool xətası:', e.message));
 const SECRET = process.env.JWT_SECRET || 'deyishdir-bunu';
 const ADMIN = (process.env.ADMIN_EMAIL || '').toLowerCase();
 const CATS = ['ps5', 'ps4', 'ps3', 'android', 'ios'];
@@ -33,7 +34,11 @@ function auth(req, res, next) {
   next();
 }
 app.use(auth);
-app.use(async (q, s, n) => { try { await ready; n(); } catch (e) { console.error(e.message); s.status(500).json({ error: 'DB xətası' }); } });
+app.use(async (q, s, n) => {
+  try { await ready; return n(); } catch (e) { console.error('DB xətası:', e.message); }
+  ready = init();
+  try { await ready; n(); } catch (e) { console.error('DB xətası (təkrar):', e.message); s.status(500).json({ error: 'DB xətası' }); }
+});
 const isAdmin = (req) => req.user && req.user.email === ADMIN;
 const mkToken = (email) => jwt.sign({ email }, SECRET, { expiresIn: '30d' });
 
@@ -110,7 +115,8 @@ app.delete('/api/banners/:id', async (req, res) => {
   res.json({ ok: true });
 });
 
-const ready = init();
+let ready = init();
+ready.catch(() => {});
 if (process.env.VERCEL) {
   module.exports = app;
 } else {
