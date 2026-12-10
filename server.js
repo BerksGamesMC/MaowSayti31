@@ -20,6 +20,7 @@ async function init() {
   await pool.query(`create table if not exists games(
     id serial primary key, cat text not null, title text not null, descr text default '',
     img text default '', url text not null, unlock_at timestamptz, created timestamptz default now())`);
+  await pool.query('create table if not exists banners(id serial primary key, img text not null, url text not null, end_at timestamptz, created timestamptz default now())');
   if (ADMIN && process.env.ADMIN_PASSWORD) {
     const h = await bcrypt.hash(process.env.ADMIN_PASSWORD, 10);
     await pool.query('insert into users(email,hash) values($1,$2) on conflict(email) do update set hash=$2', [ADMIN, h]);
@@ -86,6 +87,26 @@ app.post('/api/games', async (req, res) => {
 app.delete('/api/games/:id', async (req, res) => {
   if (!isAdmin(req)) return res.status(403).json({ error: 'İcazə yoxdur.' });
   await pool.query('delete from games where id=$1', [req.params.id]);
+  res.json({ ok: true });
+});
+
+app.get('/api/banners', async (req, res) => {
+  const r = await pool.query('select id,img,url,end_at from banners where end_at is null or end_at>now() order by id desc');
+  res.json(r.rows);
+});
+
+app.post('/api/banners', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ error: 'İcazə yoxdur.' });
+  const b = req.body;
+  if (!/^data:image\//.test(b.img || '')) return res.status(400).json({ error: 'Şəkil seçin.' });
+  if (!/^https?:\/\//.test(b.url || '')) return res.status(400).json({ error: 'Düzgün link yazın (https://...).' });
+  await pool.query('insert into banners(img,url,end_at) values($1,$2,$3)', [b.img, b.url, b.end_at || null]);
+  res.json({ ok: true });
+});
+
+app.delete('/api/banners/:id', async (req, res) => {
+  if (!isAdmin(req)) return res.status(403).json({ error: 'İcazə yoxdur.' });
+  await pool.query('delete from banners where id=$1', [req.params.id]);
   res.json({ ok: true });
 });
 
