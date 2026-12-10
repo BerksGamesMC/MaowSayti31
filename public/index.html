@@ -113,6 +113,9 @@ header{position:sticky}
 </style>
 </head>
 <body>
+<script>
+window.onerror=function(m,src,l,c){var d=document.createElement('div');d.style.cssText='position:fixed;left:0;right:0;bottom:0;background:#b91c1c;color:#fff;padding:10px;font-size:12px;z-index:9999;word-break:break-word';d.textContent='JS xətası: '+m+' (sətir '+l+')';(document.body||document.documentElement).appendChild(d)};
+</script>
 <header>
   <div class="logo"><span class="lg"><i class="fa-solid fa-gamepad"></i></span><b>BerksWeb Store</b></div>
   <div>
@@ -272,11 +275,4 @@ function logout(){tok='';localStorage.removeItem('t');me={email:null,admin:false
 
 function openAdd(){
   var s=$('fc');s.innerHTML='';
-  Object.keys(cats).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=cats[k];if(k===cat)o.selected=true;s.appendChild(o)});
-  ['ft','fd','fu','fa','ff'].forEach(function(i){$(i).value=''});
-  img='';$('pv').style.display='none';$('ferr').textContent='';$('add').style.display='flex';
-}
-function pick(inp){
-  var f=inp.files[0];if(!f)return;
-  var im=new Image(),u=URL.createObjectURL(f);
-  im
+  Object.keys(cats).forEach(function(k){var o=document.createElement('option');o
