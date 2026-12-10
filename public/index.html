@@ -3,374 +3,116 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>BerksWeb Store — GTA VI Edition</title>
+<title>BerksWeb Store</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root{
-  --bg:#090714;
-  --panel:#130f26;
-  --panel2:#1b1536;
-  --line:#2d2354;
-  --tx:#f5f3ff;
-  --mut:#a79ec9;
-  --gta1:#ff2a85;
-  --gta2:#8b5cf6;
-  --gta3:#00e5ff;
-  --ok:#22c55e;
-  padding-top:env(safe-area-inset-top,0px);
-  padding-bottom:env(safe-area-inset-bottom,0px);
-}
+:root{--bg:#140726;--panel:#1f0e38;--panel2:#18223b;--line:#3a1d5c;--tx:#eef2ff;--mut:#b9a3d6;--ac:#ff4fa3;--ac2:#ffb3d6;--ok:#22c55e;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,sans-serif}
-body{
-  background:
-    radial-gradient(900px 420px at 15% -80px,rgba(255,42,133,.24),transparent 65%),
-    radial-gradient(850px 420px at 85% -60px,rgba(0,229,255,.16),transparent 65%),
-    linear-gradient(180deg,#0c081c,#070510);
-  background-attachment:fixed;
-  color:var(--tx);
-  min-height:100vh;
-  padding-bottom:105px;
-}
+body{background:radial-gradient(900px 420px at 50% -120px,rgba(255,79,163,.25),transparent 70%),linear-gradient(180deg,#1c0a2e,#12061f 60%,#0a0414);background-attachment:fixed;color:var(--tx);min-height:100vh;padding-bottom:100px}
 button{cursor:pointer;font-weight:700;border:none;color:#fff;font-family:inherit}
 
-/* ƏN YUXARI GTA VI REKLAM BANNERİ */
-.gta-top-ad{
-  background:linear-gradient(90deg,#1c0929 0%,#3a0c42 35%,#14163d 70%,#092638 100%);
-  border-bottom:1px solid rgba(255,42,133,.45);
-  padding:10px 16px;
-  position:relative;
-  overflow:hidden;
-}
-.gta-top-ad::after{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);
-  pointer-events:none;
-}
-.gta-ad-inner{
-  max-width:1100px;
-  margin:0 auto;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:12px;
-  flex-wrap:wrap;
-  position:relative;
-  z-index:1;
-}
-.gta-ad-left{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.gta-badge{
-  background:linear-gradient(135deg,var(--gta1),var(--gta2));
-  color:#fff;
-  font-size:11px;
-  font-weight:800;
-  letter-spacing:.7px;
-  text-transform:uppercase;
-  padding:4px 9px;
-  border-radius:999px;
-  box-shadow:0 0 14px rgba(255,42,133,.5);
-}
-.gta-ad-title{
-  font-size:14px;
-  font-weight:800;
-  background:linear-gradient(90deg,#ff7eb6,#fff,#67e8f9);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.gta-ad-sub{font-size:12px;color:#d8d0f2}
-.gta-ad-cd{display:flex;align-items:center;gap:6px}
-.gta-ad-cd span{
-  background:rgba(9,7,20,.72);
-  border:1px solid rgba(255,42,133,.45);
-  border-radius:8px;
-  padding:4px 8px;
-  font-size:12px;
-  font-weight:700;
-  color:#fff;
-}
-.gta-ad-cd b{color:var(--gta3)}
-
-header{
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  gap:10px;
-  flex-wrap:wrap;
-  padding:14px 18px;
-  background:rgba(12,9,28,.88);
-  backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line);
-  position:sticky;
-  top:0;
-  z-index:20;
-}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding:14px 18px;background:rgba(20,7,38,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
 .logo{font-size:21px;font-weight:800;display:flex;align-items:center;gap:10px}
-.logo .lg{
-  width:36px;height:36px;border-radius:10px;
-  background:linear-gradient(135deg,var(--gta1),var(--gta2));
-  display:flex;align-items:center;justify-content:center;
-  font-size:17px;
-  box-shadow:0 4px 16px rgba(255,42,133,.45);
-}
-.logo b{
-  background:linear-gradient(90deg,#fff,#ff8ec2,#7ce8ff);
-  -webkit-background-clip:text;
-  background-clip:text;
-  color:transparent;
-}
-.nb{
-  background:linear-gradient(135deg,var(--gta1),var(--gta2));
-  color:#fff;
-  border-radius:10px;
-  padding:9px 16px;
-  font-size:13px;
-  transition:.2s;
-  box-shadow:0 4px 14px rgba(255,42,133,.35);
-}
-.nb:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.nb.red{background:#ef4444;box-shadow:none;padding:6px 12px;font-size:12px}
+.logo .lg{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#ff4fa3,#6a5cff);display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 4px 14px rgba(255,79,163,.45)}
+.logo b{background:linear-gradient(90deg,#fff,#9cc4ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.nb{background:var(--ac);color:#fff;border-radius:10px;padding:9px 16px;font-size:13px;transition:.2s;box-shadow:0 4px 12px rgba(255,79,163,.35)}
+.nb:hover{background:#ff6fb5;transform:translateY(-1px)}
+.nb.red{background:#ef4444;box-shadow:none;padding:5px 10px;font-size:12px}
 #user{display:none;align-items:center;gap:8px;font-size:13px;color:var(--mut)}
 #uname{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 
 .search{max-width:1100px;margin:18px auto 4px;padding:0 16px}
 .sb{position:relative}
-.sb input{
-  width:100%;
-  padding:14px 46px 14px 46px;
-  border-radius:14px;
-  border:1px solid var(--line);
-  background:var(--panel);
-  color:var(--tx);
-  font-size:15px;
-  outline:none;
-  transition:.2s;
-}
-.sb input::placeholder{color:#7c729e}
-.sb input:focus{border-color:var(--gta1);box-shadow:0 0 0 4px rgba(255,42,133,.18)}
+.sb input{width:100%;padding:14px 46px 14px 46px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--tx);font-size:15px;outline:none;transition:.2s}
+.sb input::placeholder{color:#8a74a8}
+.sb input:focus{border-color:var(--ac);box-shadow:0 0 0 4px rgba(255,79,163,.18)}
 .sb .ic{position:absolute;left:16px;top:50%;transform:translateY(-50%);color:var(--mut);font-size:15px}
-.sb .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--panel2);border:1px solid var(--line);width:28px;height:28px;border-radius:50%;font-size:12px;display:none}
+.sb .x{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--line);width:28px;height:28px;border-radius:50%;font-size:12px;display:none}
 
 nav{display:flex;gap:10px;padding:14px 16px;overflow-x:auto;max-width:1100px;margin:0 auto;scrollbar-width:none}
 nav::-webkit-scrollbar{display:none}
-.cat{
-  display:inline-flex;align-items:center;gap:9px;
-  background:var(--panel);color:var(--tx);
-  border:1px solid var(--line);border-radius:14px;
-  padding:11px 18px;font-size:14px;white-space:nowrap;transition:.2s;
-}
+.cat{display:inline-flex;align-items:center;gap:9px;background:var(--panel);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:11px 18px;font-size:14px;white-space:nowrap;transition:.2s}
 .cat i{font-size:20px}
-.cat .fa-playstation{color:#5aa2ff}.cat .fa-android{color:#3ddc84}.cat .fa-apple{color:#fff}
-.cat:hover{border-color:var(--gta1);transform:translateY(-1px)}
-.cat.on{
-  background:linear-gradient(135deg,var(--gta1),var(--gta2));
-  border-color:transparent;
-  box-shadow:0 6px 20px rgba(255,42,133,.4);
-}
+.cat .fa-playstation{color:#4f9bff}.cat .fa-android{color:#3ddc84}.cat .fa-apple{color:#fff}
+.cat:hover{border-color:var(--ac2);transform:translateY(-1px)}
+.cat.on{background:linear-gradient(135deg,#ff4fa3,#ff9a3c);border-color:transparent;box-shadow:0 6px 18px rgba(255,79,163,.45)}
 .cat.on i{color:#fff!important}
 nav.dim .cat.on{background:var(--panel);border-color:var(--line);box-shadow:none}
-nav.dim .cat.on i.fa-playstation{color:#5aa2ff!important}
-nav.dim .cat.on i.fa-android{color:#3ddc84!important}
+nav.dim .cat.on i.fa-playstation{color:#4f9bff!important}nav.dim .cat.on i.fa-android{color:#3ddc84!important}
 
 main{padding:0 16px;max-width:1100px;margin:0 auto}
 h2{font-size:19px;margin:10px 0 16px;display:flex;align-items:center;gap:10px}
-h2 i{font-size:22px;color:var(--gta1)}
-#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+h2 i{font-size:22px;color:var(--ac2)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px}
 
-/* KART QURULUŞU — ŞƏKİL VƏ AÇIQLAMA QARIŞMIR */
-.card{
-  background:var(--panel);
-  border:1px solid var(--line);
-  border-radius:18px;
-  overflow:hidden;
-  display:flex;
-  flex-direction:column;
-  transition:transform .25s,box-shadow .25s,border-color .25s;
-  animation:rise .45s both;
-}
-.card:hover{
-  transform:translateY(-4px);
-  border-color:rgba(255,42,133,.65);
-  box-shadow:0 14px 32px rgba(0,0,0,.55),0 0 0 1px rgba(0,229,255,.22);
-}
+.card{position:relative;min-height:260px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(135deg,#2a1248,#160a2a) center/cover;overflow:hidden;display:flex;transition:transform .25s,box-shadow .25s,border-color .25s;animation:rise .45s both}
+.card:hover{transform:translateY(-5px);border-color:#ff7ab8;box-shadow:0 14px 34px rgba(0,0,0,.5),0 0 0 1px rgba(255,79,163,.35)}
 @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-
-.thumb-wrap{
-  position:relative;
-  width:100%;
-  aspect-ratio:16/10;
-  background:linear-gradient(135deg,#24123b,#111936);
-  overflow:hidden;
-  border-bottom:1px solid var(--line);
-}
-.thumb-wrap img{
-  width:100%;
-  height:100%;
-  object-fit:cover;
-  display:block;
-}
-.thumb-ph{
-  width:100%;
-  height:100%;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  font-size:38px;
-  color:rgba(255,255,255,.22);
-}
-.chip{
-  position:absolute;
-  top:10px;
-  left:10px;
-  font-size:11px;
-  font-weight:700;
-  color:#fff;
-  background:rgba(12,9,28,.82);
-  backdrop-filter:blur(6px);
-  border:1px solid rgba(255,42,133,.5);
-  padding:4px 10px;
-  border-radius:20px;
-}
-
-.body{
-  padding:15px 16px 16px;
-  display:flex;
-  flex-direction:column;
-  gap:10px;
-  flex:1;
-}
-.t{font-size:19px;font-weight:800;line-height:1.25;color:#fff}
-
-/* AÇIQLAMA BÖLMƏSİ */
-.desc-box{
-  background:var(--panel2);
-  border:1px solid rgba(167,158,201,.18);
-  border-left:3px solid var(--gta1);
-  border-radius:12px;
-  padding:10px 12px;
-}
-.desc-label{
-  display:flex;
-  align-items:center;
-  gap:6px;
-  font-size:11px;
-  font-weight:700;
-  text-transform:uppercase;
-  letter-spacing:.5px;
-  color:var(--gta3);
-  margin-bottom:5px;
-}
-.d{
-  font-size:13px;
-  color:#e4dff7;
-  line-height:1.5;
-  white-space:pre-line;
-  word-break:break-word;
-}
-.d.empty-desc{color:var(--mut);font-style:italic}
-
-.cd{display:flex;gap:6px;justify-content:center;margin-top:2px}
-.cd div{
-  background:rgba(255,255,255,.06);
-  border:1px solid rgba(255,255,255,.12);
-  border-radius:10px;
-  padding:6px 8px;
-  min-width:52px;
-  text-align:center;
-  font-size:10px;
-  color:var(--mut);
-}
-.cd b{display:block;font-size:15px;color:#fff}
-
-.actions{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:4px}
-.lk{
-  display:block;
-  text-align:center;
-  color:#fff;
-  background:linear-gradient(135deg,var(--gta1),var(--gta2));
-  padding:11px;
-  border-radius:12px;
-  font-size:14px;
-  font-weight:700;
-  text-decoration:none;
-  box-shadow:0 6px 18px rgba(255,42,133,.35);
-  transition:.2s;
-}
+.ov{width:100%;padding:16px;background:linear-gradient(to top,rgba(18,6,31,.97) 40%,rgba(18,6,31,.2));display:flex;flex-direction:column;justify-content:flex-end;gap:8px}
+.chip{align-self:flex-start;font-size:11px;font-weight:700;color:#ffd9ec;background:rgba(255,79,163,.25);border:1px solid rgba(255,154,60,.5);padding:3px 10px;border-radius:20px}
+.t{font-size:20px;font-weight:800}
+.d{font-size:13px;color:#e3d5f2;line-height:1.4}
+.cd{display:flex;gap:6px;justify-content:center}
+.cd div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:5px 8px;min-width:48px;text-align:center;font-size:10px;color:var(--mut)}
+.cd b{display:block;font-size:16px;color:#fff}
+.lk{display:block;text-align:center;color:#fff;background:linear-gradient(135deg,#ff4fa3,#ff9a3c);padding:11px;border-radius:12px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 6px 16px rgba(255,79,163,.4);transition:.2s}
 .lk:hover{filter:brightness(1.12);transform:translateY(-1px)}
-.lk.lock{
-  background:rgba(255,255,255,.06);
-  color:var(--mut);
-  border:1px solid rgba(255,255,255,.14);
-  box-shadow:none;
-  cursor:pointer;
-}
-.empty{
-  grid-column:1/-1;
-  text-align:center;
-  padding:40px 20px;
-  border:1px dashed var(--line);
-  border-radius:16px;
-  color:var(--mut);
-}
+.lk.lock{background:rgba(255,255,255,.07);color:var(--mut);border:1px solid rgba(255,255,255,.14);box-shadow:none;cursor:pointer}
+.empty{grid-column:1/-1;text-align:center;padding:40px 20px;border:1px dashed var(--line);border-radius:16px;color:var(--mut)}
 
-#plus{
-  display:none;
-  position:fixed;
-  right:20px;
-  bottom:calc(22px + env(safe-area-inset-bottom,0px));
-  width:58px;height:58px;border-radius:50%;
-  background:linear-gradient(135deg,var(--gta1),var(--gta2));
-  font-size:32px;line-height:1;z-index:15;
-  box-shadow:0 8px 24px rgba(255,42,133,.5);
-  transition:.2s;
-}
+#plus{display:none;position:fixed;right:20px;bottom:calc(22px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,#ff4fa3,#ff9a3c);font-size:32px;line-height:1;z-index:15;box-shadow:0 8px 24px rgba(255,79,163,.55);transition:.2s}
 #plus:hover{transform:scale(1.08) rotate(90deg)}
 
-.bg{
-  display:none;position:fixed;inset:0;
-  background:rgba(4,3,12,.82);backdrop-filter:blur(5px);
-  z-index:50;justify-content:center;align-items:flex-start;
-  padding:16px;overflow-y:auto;
-}
-.m{
-  background:var(--panel);border:1px solid var(--line);
-  border-radius:20px;padding:24px;max-width:420px;width:100%;
-  margin:auto;box-shadow:0 20px 50px rgba(0,0,0,.65);
-}
+.bg{display:none;position:fixed;inset:0;background:rgba(10,3,20,.82);backdrop-filter:blur(4px);z-index:50;justify-content:center;align-items:flex-start;padding:16px;overflow-y:auto}
+.m{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:24px;max-width:400px;width:100%;margin:auto;box-shadow:0 20px 50px rgba(0,0,0,.6)}
 .m h3{margin-bottom:14px;text-align:center;font-size:19px}
 .tabs{display:flex;gap:8px;margin-bottom:12px}
 .tabs button{flex:1;padding:9px;background:var(--bg);color:var(--mut);border:1px solid var(--line);border-radius:10px}
-.tabs .on{background:linear-gradient(135deg,var(--gta1),var(--gta2));color:#fff;border-color:transparent}
-.m input,.m select,.m textarea{
-  width:100%;padding:11px;margin-bottom:10px;border-radius:10px;
-  border:1px solid var(--line);background:var(--bg);color:var(--tx);
-  font-size:14px;outline:none;
-}
-.m textarea{resize:vertical;min-height:84px}
-.m input:focus,.m select:focus,.m textarea:focus{border-color:var(--gta1);box-shadow:0 0 0 3px rgba(255,42,133,.2)}
-label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
+.tabs .on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.m input,.m select,.m textarea{width:100%;padding:11px;margin-bottom:10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--tx);font-size:14px;outline:none}
+.m input:focus,.m select:focus,.m textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px rgba(255,79,163,.2)}
+label{font-size:12px;color:var(--mut);display:block;margin-bottom:3px}
 .err{color:#ff7a8a;font-size:12px;min-height:16px;margin-bottom:6px}
 .ok{width:100%;padding:12px;border-radius:12px;background:var(--ok);font-size:14px;margin-bottom:8px}
 .gh{width:100%;padding:10px;border-radius:12px;background:transparent;border:1px solid var(--line);color:var(--mut);font-size:13px}
-#pv{max-width:100%;max-height:120px;border-radius:10px;margin-bottom:8px;display:none}
+#pv{max-width:100%;max-height:110px;border-radius:10px;margin-bottom:8px;display:none}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+.hero{position:relative;overflow:hidden;margin:16px auto 0;max-width:1100px;border-radius:20px;border:1px solid rgba(255,154,60,.55);background:linear-gradient(180deg,#2b0f4d 0%,#7a1f6b 45%,#ff4fa3 75%,#ff9a3c 100%);box-shadow:0 10px 40px rgba(255,79,163,.35)}
+.hero .sun{position:absolute;left:50%;bottom:-70px;width:220px;height:220px;margin-left:-110px;border-radius:50%;background:linear-gradient(180deg,#ffe36e,#ff9a3c 60%,#ff4fa3);opacity:.9;filter:blur(1px)}
+.hero svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:90px}
+.hin{position:relative;z-index:2;text-align:center;padding:26px 16px 78px}
+.tagv{display:inline-block;font-size:11px;font-weight:800;letter-spacing:2px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.4);padding:3px 12px;border-radius:20px}
+.hero h1{font-family:'Arial Black',Impact,sans-serif;font-size:clamp(26px,8vw,46px);line-height:1.05;margin:12px 0 6px;text-shadow:0 3px 0 #b3157a,0 0 24px rgba(255,255,255,.35)}
+.hero h1 em{font-style:normal;background:linear-gradient(180deg,#fff,#ffd36e);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:14px;color:#fff3fa;margin-bottom:14px;text-shadow:0 1px 6px rgba(0,0,0,.4)}
+.hbtn{display:inline-block;background:#fff;color:#a3126b;font-weight:800;font-size:14px;padding:10px 22px;border-radius:30px;text-decoration:none;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:.2s}
+.hbtn:hover{transform:translateY(-2px) scale(1.03)}
+.d.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.more{align-self:flex-start;background:none;color:var(--ac2);font-size:12px;padding:0;text-decoration:underline}
+.logo .lg{background:linear-gradient(135deg,#ff4fa3,#ff9a3c)}
+body::after{content:"";position:fixed;left:0;right:0;bottom:0;height:140px;pointer-events:none;z-index:0;opacity:.18;background:linear-gradient(to top,#ff4fa3,transparent)}
+header,.search,nav,main,.hero{position:relative;z-index:1}
+header{position:sticky}
+.hcdl{font-size:12px;color:#ffe9f5;margin-bottom:6px;letter-spacing:.5px}
+.hero .cd{margin-bottom:14px}
+.hero .cd div{background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.35);color:#ffe9f5}
+.hbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hbtn.alt{background:rgba(0,0,0,.35);color:#fff;border:1px solid rgba(255,255,255,.5)}
+
+.adwrap{max-width:1100px;margin:16px auto 0;padding:0 16px}
+.ad{display:none;position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,154,60,.55);box-shadow:0 10px 30px rgba(255,79,163,.3)}
+.ad.on{display:block;animation:rise .4s both}
+.ad img{width:100%;display:block;max-height:260px;object-fit:cover}
+.adtag{position:absolute;left:10px;top:10px;background:rgba(0,0,0,.55);font-size:10px;font-weight:800;letter-spacing:1px;padding:3px 9px;border-radius:20px}
+.adcd{position:absolute;left:10px;bottom:10px;background:rgba(0,0,0,.65);font-size:12px;font-weight:700;padding:4px 10px;border-radius:20px}
+.adx{position:absolute;right:10px;top:10px;background:#ef4444;font-size:12px;padding:5px 10px;border-radius:8px}
+.ch{display:flex;flex-direction:column;gap:10px;margin-bottom:10px}
+.ch button{padding:14px;border-radius:14px;font-size:15px;background:linear-gradient(135deg,#ff4fa3,#ff9a3c)}
 </style>
 </head>
 <body>
-
-<!-- ƏN YUXARI REKLAM: GRAND THEFT AUTO VI — 11 ARALIK 2026 14:10 -->
-<div class="gta-top-ad" id="gtaTopAd">
-  <div class="gta-ad-inner">
-    <div class="gta-ad-left">
-      <span class="gta-badge"><i class="fa-solid fa-bolt"></i> REKLAM</span>
-      <span class="gta-ad-title">Grand Theft Auto VI</span>
-      <span class="gta-ad-sub">11 Aralık 2026 · 14:10 qədər davam edəcək</span>
-    </div>
-    <div class="gta-ad-cd" id="gtaAdTimer"></div>
-  </div>
-</div>
-
 <header>
   <div class="logo"><span class="lg"><i class="fa-solid fa-gamepad"></i></span><b>BerksWeb Store</b></div>
   <div>
@@ -378,6 +120,7 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
     <div id="user"><span id="uname"></span><button class="nb red" onclick="logout()">Çıxış</button></div>
   </div>
 </header>
+<div id="ads"></div>
 
 <div class="search">
   <div class="sb">
@@ -386,10 +129,9 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
     <button class="x" id="qx" onclick="clearSearch()" aria-label="Təmizlə"><i class="fa-solid fa-xmark"></i></button>
   </div>
 </div>
-
 <nav id="nav"></nav>
 <main><h2 id="title"></h2><div id="grid"></div></main>
-<button id="plus" onclick="openAdd()" aria-label="Oyun əlavə et">+</button>
+<button id="plus" onclick="openChoose()" aria-label="Oyun əlavə et">+</button>
 
 <div class="bg" id="auth" onclick="if(event.target===this)this.style.display='none'">
   <div class="m"><h3>Hesab</h3>
@@ -406,7 +148,7 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
   <div class="m"><h3>Yeni oyun əlavə et</h3>
     <label>Kateqoriya</label><select id="fc"></select>
     <label>Oyunun adı</label><input id="ft" maxlength="120">
-    <label>Açıqlama</label><textarea id="fd" rows="4" maxlength="1000" placeholder="Oyun haqqında açıqlama, qeydlər və ya linklər..."></textarea>
+    <label>Açıqlama</label><textarea id="fd" rows="3" maxlength="500"></textarea>
     <label>Şəkil</label><input type="file" id="ff" accept="image/*" onchange="pick(this)">
     <img id="pv" alt="">
     <label>Link (https://...)</label><input id="fu" placeholder="https://">
@@ -417,39 +159,33 @@ label{font-size:12px;color:var(--mut);display:block;margin-bottom:4px}
   </div>
 </div>
 
+<div class="bg" id="choose" onclick="if(event.target===this)this.style.display='none'">
+  <div class="m"><h3>Nə əlavə edək?</h3>
+    <div class="ch">
+      <button onclick="document.getElementById('choose').style.display='none';openAdd()">🎮 Oyun əlavə et</button>
+      <button onclick="document.getElementById('choose').style.display='none';openBanner()">📢 Reklam əlavə et</button>
+    </div>
+    <button class="gh" onclick="document.getElementById('choose').style.display='none'">Bağla</button>
+  </div>
+</div>
+
+<div class="bg" id="adForm" onclick="if(event.target===this)this.style.display='none'">
+  <div class="m"><h3>Reklam banneri</h3>
+    <label>Şəkil (geniş şəkil daha yaxşı görünür)</label><input type="file" id="bf" accept="image/*" onchange="pickBanner(this)">
+    <img id="bpv" alt="" style="max-width:100%;max-height:120px;border-radius:10px;margin-bottom:8px;display:none">
+    <label>Klikləyəndə açılacaq link (https://...)</label><input id="bu" placeholder="https://">
+    <label>Bitmə vaxtı (boş = silənə qədər qalır)</label><input type="datetime-local" id="be">
+    <div class="err" id="berr"></div>
+    <button class="ok" onclick="saveBanner()">Yadda saxla</button>
+    <button class="gh" onclick="document.getElementById('adForm').style.display='none'">Bağla</button>
+  </div>
+</div>
+
 <script>
 var cats={ps5:'PS5',ps4:'PS4',ps3:'PS3',android:'Android',ios:'iOS'};
 var icons={ps5:'fa-brands fa-playstation',ps4:'fa-brands fa-playstation',ps3:'fa-brands fa-playstation',android:'fa-brands fa-android',ios:'fa-brands fa-apple'};
 function lab(k){return '<i class="'+icons[k]+'"></i> '+cats[k]}
 var tok=localStorage.getItem('t')||'', me={email:null,admin:false}, cat='ps5', games=[], mode='login', img='', timers=[], q='';
-
-/* 11 Aralık 2026 14:10 geri sayım */
-(function initTopAd(){
-  var target = new Date(2026, 11, 11, 14, 10, 0).getTime();
-  var adBox = document.getElementById('gtaTopAd');
-  var cdBox = document.getElementById('gtaAdTimer');
-  function renderAd(){
-    var diff = Math.floor((target - Date.now()) / 1000);
-    if(diff <= 0){
-      if(adBox) adBox.style.display = 'none';
-      return false;
-    }
-    var d = Math.floor(diff / 86400);
-    var h = Math.floor((diff % 86400) / 3600);
-    var m = Math.floor((diff % 3600) / 60);
-    var s = diff % 60;
-    function p(n){return n < 10 ? '0' + n : n}
-    cdBox.innerHTML =
-      '<span><b>'+p(d)+'</b>g</span>'+
-      '<span><b>'+p(h)+'</b>s</span>'+
-      '<span><b>'+p(m)+'</b>d</span>'+
-      '<span><b>'+p(s)+'</b>san</span>';
-    return true;
-  }
-  if(renderAd()){
-    var iv = setInterval(function(){ if(!renderAd()) clearInterval(iv); }, 1000);
-  }
-})();
 
 async function api(p,o){
   o=o||{};o.headers={'Content-Type':'application/json'};
@@ -477,6 +213,7 @@ function drawUser(){
   $('user').style.display=me.email?'flex':'none';
   $('uname').textContent=me.email||'';
   $('plus').style.display=me.admin?'block':'none';
+  if(typeof drawAds==='function')drawAds();
 }
 function drawGrid(){
   timers.forEach(clearInterval);timers=[];
@@ -485,61 +222,26 @@ function drawGrid(){
             :games.filter(function(x){return x.cat===cat});
   $('title').innerHTML=q?('<i class="fa-solid fa-magnifying-glass"></i> Axtarış nəticəsi: '+list.length):lab(cat);
   if(!list.length){g.innerHTML='<div class="empty">'+(q?'Heç nə tapılmadı. Başqa söz yoxla.':'Bu kateqoriyada hələ oyun yoxdur.')+'</div>';return}
-
   list.forEach(function(x,i){
     var c=document.createElement('div');c.className='card';c.style.animationDelay=(i*0.05)+'s';
-
-    /* Şəkil sahəsi */
-    var tw=document.createElement('div');tw.className='thumb-wrap';
-    if(x.img){
-      var im=document.createElement('img');im.src=x.img;im.alt=x.title||'';tw.appendChild(im);
-    }else{
-      var ph=document.createElement('div');ph.className='thumb-ph';ph.innerHTML='<i class="fa-solid fa-gamepad"></i>';tw.appendChild(ph);
-    }
-    var ch=document.createElement('span');ch.className='chip';ch.innerHTML=lab(x.cat);
-    tw.appendChild(ch);
-    c.appendChild(tw);
-
-    /* Məzmun və ayrı Açıqlama bloku */
-    var body=document.createElement('div');body.className='body';
+    if(x.img)c.style.backgroundImage='url("'+x.img+'")';
+    var ov=document.createElement('div');ov.className='ov';
+    var ch=document.createElement('span');ch.className='chip';ch.innerHTML=lab(x.cat);ov.appendChild(ch);
     var t=document.createElement('div');t.className='t';t.textContent=x.title;
-    body.appendChild(t);
-
-    var descBox=document.createElement('div');descBox.className='desc-box';
-    var descLbl=document.createElement('div');descLbl.className='desc-label';
-    descLbl.innerHTML='<i class="fa-solid fa-align-left"></i> Açıqlama';
-    var d=document.createElement('div');
-    if(x.descr && x.descr.trim()){
-      d.className='d';
-      d.textContent=x.descr.trim();
-    }else{
-      d.className='d empty-desc';
-      d.textContent='Açıqlama əlavə edilməyib.';
-    }
-    descBox.appendChild(descLbl);
-    descBox.appendChild(d);
-    body.appendChild(descBox);
-
+    var d=document.createElement('div');d.className='d';d.textContent=x.descr||'';
+    ov.appendChild(t);ov.appendChild(d);
+    if((x.descr||'').length>110){d.className='d clamp';var mb=document.createElement('button');mb.className='more';mb.textContent='Daha çox';
+      mb.onclick=function(){var o=d.classList.toggle('clamp');mb.textContent=o?'Daha çox':'Daha az'};ov.appendChild(mb)}
     var end=x.unlock_at?new Date(x.unlock_at).getTime():0, cd=null;
-    if(end>Date.now()){cd=document.createElement('div');cd.className='cd';body.appendChild(cd)}
-
-    var act=document.createElement('div');act.className='actions';
+    if(end>Date.now()){cd=document.createElement('div');cd.className='cd';ov.appendChild(cd)}
     var a=document.createElement('a');a.target='_blank';a.rel='noopener';
     if(x.url){a.className='lk';a.textContent='Aç';a.href=x.url}
     else if(!me.email){a.className='lk lock';a.textContent='🔒 Giriş et';a.onclick=function(){openAuth('login')}}
     else{a.className='lk lock';a.textContent='⏳ Tezliklə'}
-    act.appendChild(a);
-
-    if(me.admin){
-      var del=document.createElement('button');del.className='nb red';del.textContent='Sil';
-      del.onclick=async function(){if(!confirm('Silinsin?'))return;await api('games/'+x.id,{method:'DELETE'});load()};
-      act.appendChild(del);
-    }
-
-    body.appendChild(act);
-    c.appendChild(body);
-    g.appendChild(c);
-
+    ov.appendChild(a);
+    if(me.admin){var del=document.createElement('button');del.className='nb red';del.textContent='Sil';
+      del.onclick=async function(){if(!confirm('Silinsin?'))return;await api('games/'+x.id,{method:'DELETE'});load()};ov.appendChild(del)}
+    c.appendChild(ov);g.appendChild(c);
     if(cd){
       var tick=function(){
         var s=Math.floor((end-Date.now())/1000);
@@ -562,4 +264,19 @@ function setMode(m){mode=m;$('tL').className=m==='login'?'on':'';$('tS').classNa
 async function submitAuth(){
   try{
     var r=await api(mode,{method:'POST',body:{email:$('em').value,password:$('pw').value}});
-    tok=r.token;localStorage.setItem('t',tok);me={emai
+    tok=r.token;localStorage.setItem('t',tok);me={email:r.email,admin:r.admin};
+    $('auth').style.display='none';drawUser();load();
+  }catch(e){$('aerr').textContent=e.message}
+}
+function logout(){tok='';localStorage.removeItem('t');me={email:null,admin:false};drawUser();load()}
+
+function openAdd(){
+  var s=$('fc');s.innerHTML='';
+  Object.keys(cats).forEach(function(k){var o=document.createElement('option');o.value=k;o.textContent=cats[k];if(k===cat)o.selected=true;s.appendChild(o)});
+  ['ft','fd','fu','fa','ff'].forEach(function(i){$(i).value=''});
+  img='';$('pv').style.display='none';$('ferr').textContent='';$('add').style.display='flex';
+}
+function pick(inp){
+  var f=inp.files[0];if(!f)return;
+  var im=new Image(),u=URL.createObjectURL(f);
+  im
