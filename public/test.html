@@ -7,7 +7,7 @@
 var o=document.getElementById('o'),L=[];
 function p(x){L.push(x);o.textContent=L.join('\n')}
 function hs(s){var x=5381;for(var i=0;i<s.length;i++){x=((x*33)^s.charCodeAt(i))>>>0}return x}
-var EXP={"index.html": [4623, 3323114466], "style.css": [10399, 3032971912], "app.js": [9669, 94467495]};
+var EXP={"index.html":[4633,1576435104],"style.css":[11726,2797611753],"app.js":[11083,542364002]};
 p('JS işləyir: OK');
 Object.keys(EXP).forEach(function(f){
   fetch('/'+f+'?n='+Date.now()).then(function(r){
