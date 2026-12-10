@@ -12,6 +12,7 @@ async function api(p,o){
   return j;
 }
 function $(i){return document.getElementById(i)}
+async function apiR(p){for(var i=0;i<4;i++){try{return await api(p)}catch(e){if(i===3)throw e;await new Promise(function(r){setTimeout(r,1500)})}}}
 function norm(s){return String(s||'').toLowerCase().replace(/ı/g,'i').replace(/ə/g,'e').replace(/ö/g,'o').replace(/ü/g,'u').replace(/ş/g,'s').replace(/ç/g,'c').replace(/ğ/g,'g')}
 
 function onSearch(){q=norm($('q').value.trim());$('qx').style.display=q?'block':'none';$('nav').className=q?'dim':'';drawGrid()}
@@ -71,7 +72,7 @@ function drawGrid(){
   });
 }
 async function load(){
-  try{games=await api('games');}catch(e){games=[]}
+  try{games=await apiR('games');}catch(e){games=[]}
   drawGrid();
 }
 
@@ -115,7 +116,7 @@ async function saveGame(){
 
 
 var banners=[], adIdx=0, adTimer=null, bimg='';
-async function loadBanners(){try{banners=await api('banners')}catch(e){banners=[]}drawAds()}
+async function loadBanners(){try{banners=await apiR('banners')}catch(e){banners=[]}drawAds()}
 function fmtLeft(s){var d=Math.floor(s/86400);s-=d*86400;var h=Math.floor(s/3600);s-=h*3600;var m=Math.floor(s/60);s-=m*60;
   function p(n){return n<10?'0'+n:n}return (d>0?d+' gün ':'')+p(h)+':'+p(m)+':'+p(s)}
 function drawAds(){
@@ -123,25 +124,46 @@ function drawAds(){
   var list=banners.filter(function(b){return !b.end_at||new Date(b.end_at).getTime()>Date.now()});
   if(!list.length)return;
   var wrap=document.createElement('div');wrap.className='adwrap';
+  var stage=document.createElement('div');stage.className='adstage';
+  var dots=document.createElement('div');dots.className='addots';
+  var n=0;
+  function show(k){
+    var as=stage.querySelectorAll('.ad'),ds=dots.children;
+    as[adIdx].classList.remove('on');ds[adIdx].classList.remove('on');
+    adIdx=(k+list.length)%list.length;
+    as[adIdx].classList.add('on');ds[adIdx].classList.add('on');n=0;
+  }
   list.forEach(function(b,i){
     var a=document.createElement('a');a.className='ad'+(i===0?' on':'');a.href=b.url;a.target='_blank';a.rel='noopener sponsored';
     var im=document.createElement('img');im.src=b.img;im.alt='Reklam';a.appendChild(im);
+    var sh=document.createElement('span');sh.className='adsh';a.appendChild(sh);
     var tg=document.createElement('span');tg.className='adtag';tg.textContent='REKLAM';a.appendChild(tg);
-    if(b.end_at){var c=document.createElement('span');c.className='adcd';c.dataset.end=new Date(b.end_at).getTime();a.appendChild(c)}
+    var go=document.createElement('span');go.className='adgo';go.textContent='Keç ›';a.appendChild(go);
+    if(b.end_at){
+      var c=document.createElement('div');c.className='adcd';c.dataset.end=new Date(b.end_at).getTime();
+      c.innerHTML='<i class="adl">Bitməsinə</i><div class="adbx"></div>';a.appendChild(c);
+    }
     if(me.admin){var x=document.createElement('button');x.className='adx';x.textContent='Sil';
       x.onclick=async function(e){e.preventDefault();e.stopPropagation();if(!confirm('Reklam silinsin?'))return;await api('banners/'+b.id,{method:'DELETE'});loadBanners()};a.appendChild(x)}
-    wrap.appendChild(a);
+    stage.appendChild(a);
+    var d=document.createElement('button');d.className='addot'+(i===0?' on':'');d.setAttribute('aria-label','Reklam '+(i+1));
+    d.onclick=function(){show(i)};dots.appendChild(d);
   });
-  box.appendChild(wrap);
-  var n=0;
+  if(list.length>1)stage.appendChild(dots);
+  wrap.appendChild(stage);box.appendChild(wrap);
+  var sx=0;
+  stage.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  stage.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-sx;if(list.length>1&&Math.abs(dx)>45)show(adIdx+(dx<0?1:-1))},{passive:true});
   function tick(){
     n++;
-    if(list.length>1&&n%5===0){wrap.children[adIdx].classList.remove('on');adIdx=(adIdx+1)%list.length;wrap.children[adIdx].classList.add('on')}
+    if(list.length>1&&n>=6)show(adIdx+1);
     var expired=false;
-    wrap.querySelectorAll('.adcd').forEach(function(sp){
-      var s=Math.floor((Number(sp.dataset.end)-Date.now())/1000);
+    stage.querySelectorAll('.adcd').forEach(function(c){
+      var s=Math.floor((Number(c.dataset.end)-Date.now())/1000);
       if(s<=0){expired=true;return}
-      sp.textContent='Bitir: '+fmtLeft(s);
+      var h='';[['gün',86400],['saat',3600],['dəq',60],['san',1]].forEach(function(p){
+        var v=Math.floor(s/p[1]);s-=v*p[1];h+='<div><b>'+(v<10?'0'+v:v)+'</b>'+p[0]+'</div>'});
+      c.querySelector('.adbx').innerHTML=h;
     });
     if(expired){clearInterval(adTimer);drawAds()}
   }
